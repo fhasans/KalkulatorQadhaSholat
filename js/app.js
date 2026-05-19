@@ -144,9 +144,24 @@ function animateValue(obj, start, end, duration) {
 /* --- 3. LOGIKA TRACKER ABSENSI OTOMATIS (UPDATED) --- */
 
 function initLocation() {
+    let locationResolved = false;
+
+    // Fallback manual timeout (5 detik) jika browser nge-hang/user diamkan prompt
+    const fallbackTimer = setTimeout(() => {
+        if (!locationResolved) {
+            locationResolved = true;
+            console.log("GPS timeout manual. Memakai default.");
+            locationText.innerText = "Jakarta Selatan (Default)";
+            fetchPrayerTimes();
+        }
+    }, 5000);
+
     if ("geolocation" in navigator) {
         navigator.geolocation.getCurrentPosition(
             (position) => {
+                if (locationResolved) return;
+                locationResolved = true;
+                clearTimeout(fallbackTimer);
                 userLat = position.coords.latitude;
                 userLng = position.coords.longitude;
                 isUsingGPS = true;
@@ -154,13 +169,19 @@ function initLocation() {
                 fetchPrayerTimes();
             },
             (error) => {
+                if (locationResolved) return;
+                locationResolved = true;
+                clearTimeout(fallbackTimer);
                 console.log("GPS ditolak/gagal. Memakai default.");
                 locationText.innerText = "Jakarta Selatan (Default)";
                 fetchPrayerTimes();
             },
-            { timeout: 5000 }
+            { timeout: 5000, maximumAge: 60000 }
         );
     } else {
+        if (locationResolved) return;
+        locationResolved = true;
+        clearTimeout(fallbackTimer);
         locationText.innerText = "Jakarta Selatan (Default)";
         fetchPrayerTimes();
     }
