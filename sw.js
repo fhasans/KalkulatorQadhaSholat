@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qadha-app-v1';
+const CACHE_NAME = 'qadha-app-v2';
 const urlsToCache = [
   '/',
   '/index.html',
