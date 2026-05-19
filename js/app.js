@@ -63,7 +63,7 @@ function renderUI() {
                         <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">
                             ${item.jumlahKali}x
                         </span>
-                        ${item.isAuto ? \`<span class="bg-indigo-100 text-indigo-700 text-[9px] font-bold px-1.5 py-0.5 rounded uppercase">Auto-Miss</span>\` : ''}
+                        ${item.isAuto ? '<span class="bg-indigo-100 text-indigo-700 text-[9px] font-bold px-1.5 py-0.5 rounded uppercase">Auto-Miss</span>' : ''}
                     </div>
                     <div class="flex items-center gap-2 mt-0.5">
                         <span class="text-xs font-medium text-emerald-600">${item.totalRakaatItem} Rakaat</span>
@@ -354,7 +354,7 @@ function autoAddMissedPrayer(prayerName, historyKey) {
 /* --- 4. REGISTRASI SERVICE WORKER --- */
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js')
+        navigator.serviceWorker.register('./sw.js')
             .then(registration => {
                 console.log('ServiceWorker registration successful with scope: ', registration.scope);
             })
